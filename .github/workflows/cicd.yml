@@ -6,7 +6,7 @@ on:
 
 jobs:
   compile:
-    runs-on: ubuntu-latest
+    runs-on: selft-hosted-runner
 
     steps:
     - uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
       run: mvn compile
       
   security-check:
-    runs-on: self-hosted
+    runs-on: self-hosted-runner
     needs: compile
 
     steps:
@@ -42,7 +42,7 @@ jobs:
       run: gitleaks detect source . -r gitleaks-report.json -f json
 
   test:
-    runs-on: self-hosted
+    runs-on: self-hosted-runner
     needs: security-check
     steps:
     - uses: actions/checkout@v4
@@ -59,7 +59,7 @@ jobs:
     
 
   buils_docker_image_and_push:
-    runs-on: self-hosted
+    runs-on: self-hosted-runner
     needs: test
     steps:
     - uses: actions/checkout@v4
