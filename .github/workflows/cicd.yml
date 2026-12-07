@@ -12,7 +12,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: test
-      run: Testing the stage branch!
+      run: echo"Testing the stage branch!"
 
     # steps:
     # - uses: actions/checkout@v4
