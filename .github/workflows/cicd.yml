@@ -61,7 +61,7 @@ jobs:
     
 
   buils_docker_image_and_push:
-    runs-on: self-hosted-runner
+    runs-on: ubuntu-latest
     needs: compile
     steps:
     - uses: actions/checkout@v4
